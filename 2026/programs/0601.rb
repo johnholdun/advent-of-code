@@ -18,19 +18,7 @@ class Response
 
     corners = ids.select { |i| neighbors[i].size == 2 }
     edges = ids.select { |i| neighbors[i].size == 3 }
-
-    trail = [corners.first]
-
-    loop do
-      edge = neighbors[trail.last].find { |id| !trail.include?(id) && (edges.include?(id) || corners.include?(id)) }
-      trail.push(edge)
-      break if corners.include?(edge)
-    end
-
     size = edges.size / 4 + 2
-
-    centers = []
-
     extreme_edges = edges.select { |e| (neighbors[e] & edges).size == 1 }
 
     targets =
